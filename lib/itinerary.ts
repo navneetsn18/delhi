@@ -4,6 +4,7 @@ export interface Stop {
   category?: 'food' | 'move' | 'rest' | 'optional' | 'default';
   description: string;
   image?: string;
+  images?: string[];
   mapLink?: string;
   trainLabel?: string;
 }
@@ -37,7 +38,7 @@ export const itineraryData: DayData[] = [
     dayNumber: "01",
     dateLabel: "SUN 19",
     title: "Land, dine, swap cities",
-    intro: "A deliberately tiny first day: one five-minute dinner, then a train that puts us ten minutes from the Taj by midnight. Small overnight bag; the big suitcase stays in Delhi.",
+    intro: "A tiny first day: touchdown in Delhi, a quick freshen up, and a high-speed evening train that puts us ten minutes from the Taj before night. Small overnight bag; the big suitcase stays in Delhi.",
     stops: [
       {
         time: "13:00",
@@ -53,33 +54,38 @@ export const itineraryData: DayData[] = [
         description: "Genuinely rest — tonight ends late and tomorrow starts at dawn. Nothing else planned today, on purpose."
       },
       {
-        time: "18:00",
-        title: "Early dinner: Sardar Ji Malai Chaap Wale, Jangpura",
-        category: "food",
-        description: "The chaap place of Delhi, five minutes from our door. Malai chaap, rumali roti, no regrets.",
-        mapLink: "https://maps.google.com/?q=Sardar+Ji+Malai+Chaap+Jangpura+Delhi"
-      },
-      {
-        time: "19:15",
+        time: "16:15",
         title: "Auto to Hazrat Nizamuddin",
         category: "move",
-        description: "Auto to Hazrat Nizamuddin station, ~15 min ride.",
+        description: "Auto to Hazrat Nizamuddin station, ~15-20 min ride. Boarding starts early.",
         mapLink: "https://maps.google.com/?q=Hazrat+Nizamuddin+Railway+Station"
       },
       {
-        time: "20:00",
-        title: "UP Sampark Kranti (12448) to Agra",
+        time: "17:45",
+        title: "Train out: NZM JBP SF EXP (22182)",
         category: "move",
-        description: "Starts from NZM itself — 3A, window side. Doze; this is bonus sleep. (Departure shows as 20:00–20:10 depending on the chart; arrival ~22:15–23:00. Confirm on IRCTC.)",
+        description: "Booked in Second AC (2A). Coach A1, Seats 48 (Side Upper) and 45 (Lower). PNR: 2621180410. Safe travels!",
         mapLink: "https://maps.google.com/?q=Agra+Cantt+Railway+Station",
-        trainLabel: "UP Sampark Kranti · 12448"
+        trainLabel: "NZM JBP SF EXP · 22182"
       },
       {
-        time: "23:15",
+        time: "19:50",
+        title: "Arrival at Agra Cantt",
+        category: "move",
+        description: "Disembark at Agra Cantt, collect bags, and catch a quick auto to the hostel."
+      },
+      {
+        time: "20:20",
         title: "The Hosteller, Agra",
         category: "rest",
-        description: "Auto from Agra Cantt, ~20 min, Taj East Gate side. Straight to bed — alarm 04:45, and it's worth it.",
+        description: "Check in at the hostel near Taj East Gate. Drop our overnight bags, freshen up, and get ready for a late dinner.",
         mapLink: "https://maps.google.com/?q=The+Hosteller+Agra"
+      },
+      {
+        time: "21:00",
+        title: "Late Dinner in Agra",
+        category: "food",
+        description: "A relaxed dinner nearby or at the hostel's rooftop café. Early night for our 04:45 alarm!"
       }
     ]
   },
@@ -108,7 +114,24 @@ export const itineraryData: DayData[] = [
         title: "Taj Mahal in sunrise light",
         category: "default",
         description: "Cool marble, monsoon light, almost no one else.",
-        mapLink: "https://maps.google.com/?q=Taj+Mahal"
+        mapLink: "https://maps.google.com/?q=Taj+Mahal",
+        images: [
+          "/images/taj/hanan-edwards-HqbTRCFQLvA-unsplash.jpg",
+          "/images/taj/meric-dagli-VmVk172z034-unsplash.jpg",
+          "/images/taj/annie-spratt-IPlPkWPJ2fo-unsplash.jpg",
+          "/images/taj/adi-lica-ZpN1lhola0s-unsplash.jpg",
+          "/images/taj/bharath-reddy-3UDKNMKfFss-unsplash.jpg",
+          "/images/taj/darsh-nishar-0pG9XKXCj4s-unsplash.jpg",
+          "/images/taj/ashish-kumar-senapati-QRR4cNx1Pp8-unsplash.jpg",
+          "/images/taj/sanin-sn-p4-d9whI0Ts-unsplash.jpg",
+          "/images/taj/shifan-hassan-dCjcGh38WAc-unsplash.jpg",
+          "/images/taj/annie-spratt-wXZfbj-Ftbs-unsplash.jpg",
+          "/images/taj/fahrul-azmi-BCEexmxL9EQ-unsplash.jpg",
+          "/images/taj/annie-spratt-75gcu08p9TY-unsplash.jpg",
+          "/images/taj/kotryna-juskaite-2eAGSipgb8A-unsplash.jpg",
+          "/images/taj/annie-spratt-KovxPeamVts-unsplash.jpg",
+          "/images/taj/faisal-fraz-BpSLyvZIW2E-unsplash.jpg"
+        ]
       },
       {
         time: "08:45",
@@ -128,7 +151,15 @@ export const itineraryData: DayData[] = [
         title: "Agra Fort",
         category: "default",
         description: "Explore the massive red sandstone fort, spanning from 10:45 to 12:45.",
-        mapLink: "https://maps.google.com/?q=Agra+Fort"
+        mapLink: "https://maps.google.com/?q=Agra+Fort",
+        images: [
+          "/images/agra fort/iftekhar-nibir-vdoKRqhk6As-unsplash.jpg",
+          "/images/agra fort/rahul-singh-HVVOimx8f4A-unsplash.jpg",
+          "/images/agra fort/shai-pal-F864AMuscWg-unsplash.jpg",
+          "/images/agra fort/fuu-j-O2Eb1TZGX9E-unsplash.jpg",
+          "/images/agra fort/arun-geetha-viswanathan-8goGYCLzrLs-unsplash.jpg",
+          "/images/agra fort/mohit-kumar-KoPMJ2vTKzA-unsplash.jpg"
+        ]
       },
       {
         time: "12:45",
@@ -147,7 +178,7 @@ export const itineraryData: DayData[] = [
         time: "17:35",
         title: "Gatimaan 12049",
         category: "move",
-        description: "Agra Cantt 17:35 → Nizamuddin 19:30. Fast and air-conditioned at 160 km/h.",
+        description: "Agra Cantt 17:35 → Nizamuddin 19:30. Booked in Chair Car (CC). Seats: C8/3 (No Choice) and C8/4 (Window Side). PNR: 2359268686.",
         mapLink: "https://maps.google.com/?q=Hazrat+Nizamuddin+Railway+Station",
         trainLabel: "Gatimaan Express · 12049"
       },
@@ -196,7 +227,12 @@ export const itineraryData: DayData[] = [
         title: "Akshardham, the exhibitions",
         category: "default",
         description: "Hall of Values, the giant-screen film, the boat ride through 10,000 years of India. Phones go in the cloakroom, carry cash.",
-        mapLink: "https://maps.google.com/?q=Akshardham+Temple+Delhi"
+        mapLink: "https://maps.google.com/?q=Akshardham+Temple+Delhi",
+        images: [
+          "/images/akshardham/raimond-klavins-LvqHz1teles-unsplash.jpg",
+          "/images/akshardham/venkatesan-p-lwkVwIkCT3I-unsplash.jpg",
+          "/images/akshardham/abhijeet-kumar-44hFACWlfLI-unsplash.jpg"
+        ]
       },
       {
         time: "18:30",
@@ -210,7 +246,17 @@ export const itineraryData: DayData[] = [
         title: "Dinner at MKT, The Chanakya",
         category: "food",
         description: "Twenty minutes from the lanes — Chanakyapuri's glasshouse food hall. Pick two cuisines, share everything.",
-        mapLink: "https://maps.google.com/?q=MKT+The+Chanakya+Delhi"
+        mapLink: "https://maps.google.com/?q=MKT+The+Chanakya+Delhi",
+        images: [
+          "/images/mkt/ravi-sharma-gQEie28ofuY-unsplash.jpg",
+          "/images/mkt/ravi-sharma-2HktizI3oXI-unsplash.jpg",
+          "/images/mkt/ravi-sharma-eGd-mZtSbJw-unsplash.jpg",
+          "/images/mkt/ravi-sharma-w3aMTGoUUWY-unsplash.jpg",
+          "/images/mkt/ravi-sharma-PaiI2xLukUM-unsplash.jpg",
+          "/images/mkt/ravi-sharma-hrlNyBz4nnY-unsplash.jpg",
+          "/images/mkt/ravi-sharma-Q9sGpc8ZGF0-unsplash.jpg",
+          "/images/mkt/ravi-sharma-TR51mK7fuiE-unsplash.jpg"
+        ]
       },
       {
         time: "22:00",
@@ -233,22 +279,48 @@ export const itineraryData: DayData[] = [
         title: "Bangla Sahib at dawn",
         category: "default",
         description: "The sarovar before the city wakes. Kada prasad, heads covered, quiet.",
-        image: "/images/bangla-sahib.png",
-        mapLink: "https://maps.google.com/?q=Gurudwara+Bangla+Sahib+Delhi"
+        mapLink: "https://maps.google.com/?q=Gurudwara+Bangla+Sahib+Delhi",
+        images: [
+          "/images/bangla saheb/1590947432_india2018_1_86.jpg.webp",
+          "/images/bangla saheb/bangla-sahib-sonu-gurbani-bhandar-new-delhi-delhi-gurudwaras-MtyT0qUhRn.avif",
+          "/images/bangla saheb/00fdddd6768938d1a751f380e583104bcb239f16fc54bcf168f916c4b3a538b4.avif",
+          "/images/bangla saheb/bangla_sahib_gurudwara_delhi_india_travel_photos_0001.jpg",
+          "/images/bangla saheb/BanglaSahib_20200417130034.jpg",
+          "/images/bangla saheb/india-new-delhi-the-gurdwara-bangla-sahib-sikh-temple-T87GWF.jpg",
+          "/images/bangla saheb/gurudwara-bangla-sahib-interior-gurudwara-bangla-sahib-sikh-temple-old-delhi-gurudwara-bangla-sahib-one-most-182536053.webp",
+          "/images/bangla saheb/images.jpg"
+        ]
       },
       {
         time: "08:00",
         title: "Connaught Place stroll",
         category: "food",
         description: "Inner circle while it's empty. Coffee only — save the appetite.",
-        mapLink: "https://maps.google.com/?q=Connaught+Place+Delhi"
+        mapLink: "https://maps.google.com/?q=Connaught+Place+Delhi",
+        images: [
+          "/images/cp/m_Connaught_Place_Delhi_1_p_811_640.avif",
+          "/images/cp/images1.jpg",
+          "/images/cp/images2.jpg",
+          "/images/cp/Connaught-Place-Vehicle-Free-Zone.webp",
+          "/images/cp/2024-06-26-03-55-31_0_7.png",
+          "/images/cp/A-Guide-to-Connaught-Places-Delhi.jpg",
+          "/images/cp/images.jpg"
+        ]
       },
       {
         time: "10:15",
         title: "Chandni Chowk chaat crawl",
         category: "food",
         description: "Natraj Dahi Bhalle (opens 10:30) → Jung Bahadur Kachori → Old Famous Jalebi Wala. Graze like professionals.",
-        mapLink: "https://maps.google.com/?q=Chandni+Chowk+Delhi"
+        mapLink: "https://maps.google.com/?q=Chandni+Chowk+Delhi",
+        images: [
+          "/images/chandni chowk/sergio-capuzzimati-LLK0mYl-lu0-unsplash.jpg",
+          "/images/chandni chowk/alif-mohammed-l9o8KimdWv4-unsplash.jpg",
+          "/images/chandni chowk/peter-chirkov-3QKV7osOiVw-unsplash.jpg",
+          "/images/chandni chowk/dewang-gupta-JtbiKg_iVdA-unsplash.jpg",
+          "/images/chandni chowk/brijender-dua-2Lmc8eSMWrk-unsplash.jpg",
+          "/images/chandni chowk/brijender-dua-_NXmtndrAbo-unsplash.jpg"
+        ]
       },
       {
         time: "12:45",
@@ -280,8 +352,13 @@ export const itineraryData: DayData[] = [
         title: "Qutub Minar at golden hour",
         category: "default",
         description: "Sandstone goes amber, sunset ~19:15. The photos happen here.",
-        image: "/images/qutub-minar.png",
-        mapLink: "https://maps.google.com/?q=Qutub+Minar+Delhi"
+        mapLink: "https://maps.google.com/?q=Qutub+Minar+Delhi",
+        images: [
+          "/images/qutub minar/marvin-castelino-z4GzALvJ8xs-unsplash.jpg",
+          "/images/qutub minar/mayur-sable-dfok_rmLHlw-unsplash.jpg",
+          "/images/qutub minar/sahil-pradhan-Ez2JojPtltc-unsplash.jpg",
+          "/images/qutub minar/akshay-b-KtgRp5bPs-unsplash.jpg"
+        ]
       },
       {
         time: "19:45",
@@ -331,8 +408,8 @@ export const itineraryData: DayData[] = [
 export const bookingChecklist = [
   {
     id: "train-out",
-    title: "Train out · UP Sampark Kranti 12448, Sun 19 July",
-    description: "H. Nizamuddin ~20:00 → Agra Cantt ~22:15–23:00, 3A. Starts from NZM. Book on IRCTC today."
+    title: "Train out · NZM JBP SF EXP 22182, Sun 19 July (Booked)",
+    description: "Confirmed in 2A. Coach A1, Seats 48 (Side Upper) & 45 (Lower). PNR: 2621180410. Departs NZM at 17:45."
   },
   {
     id: "stay-agra",
@@ -341,8 +418,8 @@ export const bookingChecklist = [
   },
   {
     id: "train-back",
-    title: "Train back · Gatimaan Express 12049, Mon 20 July",
-    description: "Agra Cantt 17:35 → Nizamuddin 19:30, CC class. Sells out — book today. (Off Fridays only.)"
+    title: "Train back · Gatimaan Express 12049, Mon 20 July (Booked)",
+    description: "Confirmed in CC. Coach C8, Seats 3 (No Choice) & 4 (Window Side). PNR: 2359268686. Departs AGC at 17:35."
   },
   {
     id: "taj-tickets",
@@ -469,24 +546,11 @@ export const tripKit = {
     "DON'T stack anything after the Gatimaan on Monday — that evening is for doing nothing"
   ],
   reminders: [
-    "Book NOW: 12448 (3A), Gatimaan (CC), Hosteller Agra room, Taj e-tickets, Zuru Zuru table — all five sell out or fill up in July",
+    "Book NOW: Hosteller Agra room, Taj e-tickets, Zuru Zuru table — train tickets are already secured!",
     "Taj Mahal is closed on Fridays (doesn't affect us); Akshardham is closed Mondays (we go Tuesday)",
     "Kanwar Yatra season overlaps late July — expect occasional processions and traffic diversions in parts of Delhi; pad every cab leg by 20–30%",
     "Monsoon rule: if the sky opens, swap outdoor slots with indoor ones rather than pushing through",
     "Sunrise ~05:35, sunset ~19:15 through the trip",
     "Carry the ID used on the train booking"
-  ],
-  prices: [
-    { item: "12448 NZM→Agra, 3A", price: "~₹750–900" },
-    { item: "Gatimaan Agra→NZM, CC", price: "~₹800–950 (meal included)" },
-    { item: "The Hosteller Agra, private room", price: "~₹1,500–2,500/night" },
-    { item: "Taj Mahal", price: "₹50 entry + optional ₹200 main-mausoleum add-on" },
-    { item: "Agra Fort", price: "~₹50" },
-    { item: "Qutub Minar", price: "~₹40" },
-    { item: "Akshardham exhibitions", price: "~₹230" },
-    { item: "Bowling", price: "~₹300–500 per game" },
-    { item: "Metro rides", price: "₹30–60" },
-    { item: "Airport ↔ hostel cab", price: "~₹700–900" },
-    { item: "City cab legs", price: "~₹200–500" }
   ]
 };

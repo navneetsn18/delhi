@@ -1,0 +1,16 @@
+{
+  "name": "Our Delhi Days",
+  "short_name": "DelhiTrip",
+  "description": "Five days, one city, us. Our Delhi + Agra itinerary.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0c0f21",
+  "theme_color": "#0c0f21",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    }
+  ]
+}

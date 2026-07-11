@@ -1,10 +1,12 @@
 "use client"
 
 import React from "react"
+import Image from "next/image"
 import { motion } from "motion/react"
 import { Stop } from "@/lib/itinerary"
 import Pill from "./Pill"
 import TrainAnimation from "./TrainAnimation"
+import AttractionGallery from "./AttractionGallery"
 
 interface DayTimelineProps {
   stops: Stop[]
@@ -122,22 +124,29 @@ export default function DayTimeline({ stops }: DayTimelineProps) {
                   </a>
                 )}
 
-                {/* Scenic Place Image Card */}
-                {stop.image && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.8, delay: 0.15 }}
-                    className="relative mt-4 w-full max-w-lg h-52 md:h-64 rounded-sm overflow-hidden border border-white/[0.08] group-hover:border-marigold/20 transition-all duration-500 shadow-[0_0_20px_rgba(0,0,0,0.3)]"
-                  >
-                    <img
-                      src={stop.image}
-                      alt={stop.title}
-                      className="w-full h-full object-cover transition-transform duration-750 group-hover:scale-[1.025]"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0c0f21]/40 via-transparent to-transparent pointer-events-none" />
-                  </motion.div>
+                {/* Attraction Polaroid Gallery Carousel */}
+                {stop.images && stop.images.length > 0 ? (
+                  <AttractionGallery images={stop.images} title={stop.title} />
+                ) : (
+                  /* Scenic Place Image Card (Fallback) */
+                  stop.image && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 10 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.8, delay: 0.15 }}
+                      className="relative mt-4 w-full max-w-lg h-52 md:h-64 rounded-sm overflow-hidden border border-white/[0.08] group-hover:border-marigold/20 transition-all duration-500 shadow-[0_0_20px_rgba(0,0,0,0.3)]"
+                    >
+                      <Image
+                        src={stop.image}
+                        alt={stop.title}
+                        fill
+                        sizes="(min-width: 768px) 512px, 100vw"
+                        className="object-cover transition-transform duration-750 group-hover:scale-[1.025]"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0c0f21]/40 via-transparent to-transparent pointer-events-none" />
+                    </motion.div>
+                  )
                 )}
 
                 {/* Train Track Animation */}

@@ -4,7 +4,7 @@ import React, { useState } from "react"
 import { motion, AnimatePresence } from "motion/react"
 import { tripKit } from "@/lib/itinerary"
 
-type TabType = "carry" | "dosAndDonts" | "reminders" | "prices"
+type TabType = "carry" | "dosAndDonts" | "reminders"
 
 export default function TripKit() {
   const [activeTab, setActiveTab] = useState<TabType>("carry")
@@ -12,8 +12,7 @@ export default function TripKit() {
   const tabs = [
     { id: "carry" as const, label: "THINGS TO CARRY" },
     { id: "dosAndDonts" as const, label: "DOS & DON'TS" },
-    { id: "reminders" as const, label: "REMINDERS" },
-    { id: "prices" as const, label: "ESTIMATED PRICES" }
+    { id: "reminders" as const, label: "REMINDERS" }
   ]
 
   const containerVariants = {
@@ -48,7 +47,7 @@ export default function TripKit() {
           Trip Kit
         </h2>
         <p className="text-sm font-sans font-light text-mist leading-relaxed max-w-lg">
-          Packing guides, local advice, key alerts, and estimated costs to keep our journey frictionless.
+          Packing guides, local advice, and key alerts to keep our journey frictionless.
         </p>
       </div>
 
@@ -78,7 +77,7 @@ export default function TripKit() {
       </div>
 
       {/* Content Area */}
-      <div className="min-h-[350px]">
+      <div className="min-h-[250px]">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
@@ -132,7 +131,7 @@ export default function TripKit() {
                 className="flex flex-col gap-4 font-sans text-sm font-light text-mist"
               >
                 {tripKit.reminders.map((item, idx) => {
-                  const isBookNow = item.startsWith("Book NOW")
+                  const isBookNow = item.startsWith("Book NOW") || item.startsWith("Book Hosteller")
                   return (
                     <motion.li
                       key={idx}
@@ -145,41 +144,6 @@ export default function TripKit() {
                   )
                 })}
               </motion.ul>
-            )}
-
-            {activeTab === "prices" && (
-              <div className="font-mono text-xs border border-white/[0.08] rounded-sm p-6 bg-white/[0.005] max-w-xl mx-auto shadow-inner">
-                {/* Receipt Header */}
-                <div className="text-center border-b border-dashed border-white/20 pb-4 mb-6">
-                  <h3 className="text-sm font-semibold tracking-wider text-ivory">DELHI · AGRA EXPENSES</h3>
-                  <p className="text-[9px] text-mist/60 mt-1">JULY 2026 · ESTIMATED RATES</p>
-                </div>
-
-                {/* Receipt Table Items */}
-                <motion.div
-                  variants={containerVariants}
-                  initial="initial"
-                  animate="animate"
-                  className="flex flex-col gap-3"
-                >
-                  {tripKit.prices.map((item, idx) => (
-                    <motion.div
-                      key={idx}
-                      variants={itemVariants}
-                      className="flex justify-between items-end gap-4"
-                    >
-                      <span className="text-mist/80 truncate">{item.item}</span>
-                      <div className="flex-grow border-b border-dotted border-white/10 mx-2 h-0 mb-1" />
-                      <span className="text-marigold font-medium flex-shrink-0">{item.price}</span>
-                    </motion.div>
-                  ))}
-                </motion.div>
-
-                {/* Receipt Footer */}
-                <div className="border-t border-dashed border-white/20 pt-4 mt-6 text-center">
-                  <p className="text-[8px] text-mist/50 tracking-widest uppercase">PLEASE VERIFY ALL RATES PRIOR TO DEPARTURE</p>
-                </div>
-              </div>
             )}
           </motion.div>
         </AnimatePresence>
