@@ -10,14 +10,14 @@ export default function SkyBackdrop() {
   // Background color gradient transition representing the trip chronology
   const bgTint = useTransform(
     scrollYProgress,
-    [0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.0],
+    [0, 0.12, 0.22, 0.35, 0.45, 0.6, 0.78, 1.0],
     [
       "#070918", // Night (Hero)
       "#0c0d20", // Arrival dusk (Day 1)
-      "#080c1e", // Dawn at gurudwara (Day 2)
-      "#03040c", // Deep night train (Day 2 end)
-      "#1a0b12", // Taj Sunrise (Day 3 - Deep dawn sandstone)
-      "#0d1020", // Daytime gold/blue (Day 4)
+      "#03040c", // Deep night train (Day 1 end)
+      "#1a0b12", // Taj Sunrise sandstone deep dawn (Day 2 start)
+      "#2d131f", // Taj Sunrise bright peach peak
+      "#0d1020", // Daytime gold (Day 3 & 4)
       "#160a0f", // Qutub sunset rose (Day 4 end)
       "#070918", // Final night (Footer)
     ]
@@ -26,13 +26,13 @@ export default function SkyBackdrop() {
   // Orb gradient stop colors
   const orbColor1 = useTransform(
     scrollYProgress,
-    [0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.0],
+    [0, 0.12, 0.22, 0.35, 0.45, 0.6, 0.78, 1.0],
     [
       "rgba(88, 70, 168, 0.12)",   // Deep purple
       "rgba(226, 121, 92, 0.15)",   // Dusk rose-orange
-      "rgba(232, 180, 76, 0.16)",   // Gurudwara gold dawn
       "rgba(40, 50, 110, 0.08)",    // Night train dark silver-blue
       "rgba(226, 121, 92, 0.45)",   // Taj Sunrise (bright rose-peach)
+      "rgba(232, 180, 76, 0.35)",   // Taj Sunrise (bright gold)
       "rgba(232, 180, 76, 0.22)",   // Daytime gold
       "rgba(226, 121, 92, 0.28)",   // Sunset amber-rose
       "rgba(88, 70, 168, 0.10)",   // Footer deep midnight
@@ -41,13 +41,13 @@ export default function SkyBackdrop() {
 
   const orbColor2 = useTransform(
     scrollYProgress,
-    [0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.0],
+    [0, 0.12, 0.22, 0.35, 0.45, 0.6, 0.78, 1.0],
     [
       "rgba(12, 15, 33, 0)",
       "rgba(12, 15, 33, 0)",
       "rgba(12, 15, 33, 0)",
-      "rgba(12, 15, 33, 0)",
       "rgba(232, 180, 76, 0.25)",  // Additional gold core for sunrise
+      "rgba(232, 180, 76, 0.35)",  // Gold core peak
       "rgba(12, 15, 33, 0)",
       "rgba(12, 15, 33, 0)",
       "rgba(12, 15, 33, 0)",
@@ -57,21 +57,21 @@ export default function SkyBackdrop() {
   // Orb center coordinates
   const orbX = useTransform(
     scrollYProgress,
-    [0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.0],
-    ["70%", "50%", "30%", "20%", "50%", "85%", "35%", "70%"]
+    [0, 0.12, 0.22, 0.35, 0.45, 0.6, 0.78, 1.0],
+    ["70%", "50%", "20%", "50%", "50%", "85%", "35%", "70%"]
   )
 
   const orbY = useTransform(
     scrollYProgress,
-    [0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.0],
-    ["25%", "45%", "20%", "85%", "50%", "30%", "65%", "40%"]
+    [0, 0.12, 0.22, 0.35, 0.45, 0.6, 0.78, 1.0],
+    ["25%", "45%", "85%", "50%", "36%", "30%", "65%", "40%"]
   )
 
   // Orb size
   const orbRadius = useTransform(
     scrollYProgress,
-    [0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.0],
-    ["45%", "55%", "40%", "30%", "65%", "50%", "55%", "40%"]
+    [0, 0.12, 0.22, 0.35, 0.45, 0.6, 0.78, 1.0],
+    ["45%", "55%", "30%", "65%", "70%", "50%", "55%", "40%"]
   )
 
   // Particle drift layer on canvas

@@ -4,7 +4,19 @@ import React from "react"
 import { motion, useScroll, useSpring, useTransform, AnimatePresence } from "motion/react"
 import { useActiveSection } from "@/lib/useSectionLabel"
 
-const SECTION_IDS = ["hero", "day-1", "day-2", "day-3", "day-3-timeline", "day-4", "day-5", "checklist", "footer"]
+const SECTION_IDS = [
+  "hero",
+  "day-1",
+  "day-2",
+  "day-2-timeline",
+  "day-3",
+  "day-4",
+  "day-5",
+  "checklist",
+  "suggested",
+  "tripkit",
+  "footer"
+]
 
 export default function ProgressRail() {
   const { scrollYProgress } = useScroll()
@@ -32,9 +44,9 @@ export default function ProgressRail() {
       case "day-1":
         return "DAY 01"
       case "day-2":
+      case "day-2-timeline":
         return "DAY 02"
       case "day-3":
-      case "day-3-timeline":
         return "DAY 03"
       case "day-4":
         return "DAY 04"
@@ -42,6 +54,10 @@ export default function ProgressRail() {
         return "DAY 05"
       case "checklist":
         return "READY"
+      case "suggested":
+        return "PLACES"
+      case "tripkit":
+        return "KIT"
       case "footer":
         return "DELHI"
       default:

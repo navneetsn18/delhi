@@ -7,13 +7,13 @@ export default function Day03() {
   const day = itineraryData[2] // Day 03 data
   return (
     <section
-      id="day-3-timeline"
+      id="day-3"
       className="py-24 px-6 md:px-12 max-w-4xl mx-auto border-b border-white/[0.06] relative z-10"
     >
       <SectionHeader
         dayNumber={day.dayNumber}
         dateLabel={day.dateLabel}
-        title="The Journey Beyond Sunrise"
+        title={day.title}
       />
       <p className="text-base md:text-lg font-sans font-light text-mist leading-relaxed mb-16 max-w-2xl">
         {day.intro}

@@ -55,14 +55,16 @@ Single route `/`. Sections in order — each a component in `components/sections
 1. `Hero` — full viewport
 2. `SkyBackdrop` — fixed, global, scroll-driven (behind everything)
 3. `ProgressRail` — fixed UI (top progress bar + left rail with travelling dot + current-day label; rail hidden < 760px)
-4. `Day01Arrival` (Sun 19)
-5. `Day02NightTrain` (Mon 20 — old Delhi by day, night train to Agra)
-6. `AgraScene` — the pinned sunrise centerpiece (Day 03 · Tue 21)
-7. `Day04Everything` (Wed 22 — Akshardham, Dwarka sweets, Qutub sunset, ramen)
+4. `Day01CitySwap` (Sun 19 — land, MKT, night train to Agra)
+5. `AgraScene` — the pinned sunrise centerpiece (Day 02 · Mon 20)
+6. `Day03Easy` (Tue 21 — Moolchand, Akshardham, bowling, chaap)
+7. `Day04Classic` (Wed 22 — Bangla Sahib to ramen)
 8. `Day05Departure` (Thu 23)
 9. `BookingChecklist`
-10. `FoodMarquee` — infinite marquee of every food stop (§5.6)
-11. `Footer`
+10. `SuggestedPlaces` — swap-in ideas grid (§6)
+11. `TripKit` — carry list, dos & don'ts, reminders, prices (§6)
+12. `FoodMarquee` — infinite marquee of every food stop (§5.6)
+13. `Footer`
 
 Data lives in `lib/itinerary.ts` (typed objects rendered by a generic `DayTimeline`). Content = §6 verbatim.
 
@@ -93,70 +95,69 @@ Data lives in `lib/itinerary.ts` (typed objects rendered by a generic `DayTimeli
 
 Global rules: ease `[0.22, 1, 0.36, 1]`; reveals 0.6–0.9s with `viewport={{ once: true }}`; `useSpring` (stiffness ~90, damping ~28) smooths all scroll-linked values; `useReducedMotion()` respected everywhere (fall back to opacity-only). Lenis for buttery scroll.
 
-1. **Sky (signature #1)** — a fixed backdrop whose radial "orb" travels and recolours with *global* scroll progress, tracking the trip's chronology: **night (hero) → arrival dusk (Day 1) → dawn at the gurudwara (Day 2) → deep night on the train (Day 2 end) → TAJ SUNRISE, the brightest peach moment of the page (Agra scene) → daytime gold (Day 4) → Qutub sunset rose (Day 4 end) → final night (footer)**. Implement with `useScroll()` (no target) → interpolate keyframe stops (orb position %, rgba color, bg tint) → CSS variables via `useMotionValueEvent`. Add a slow parallax particle/star layer (adapt a 21st.dev "Backgrounds"/"Shaders" component, recolored, low opacity).
+1. **Sky (signature #1)** — a fixed backdrop whose radial "orb" travels and recolours with *global* scroll progress, tracking the trip's chronology: **night (hero) → arrival dusk (Day 1) → deep midnight on the train (Day 1 end) → TAJ SUNRISE, the brightest peach moment of the page (Agra scene) → daytime gold (Days 3–4) → Qutub sunset rose (Day 4 end) → final night (footer)**. Implement with `useScroll()` (no target) → interpolate keyframe stops (orb position %, rgba color, bg tint) → CSS variables via `useMotionValueEvent`. Add a slow parallax particle/star layer (adapt a 21st.dev "Backgrounds"/"Shaders" component, recolored, low opacity).
 2. **Hero** — staggered entrance on load (variants, stagger 0.08): the route line `DEL · AGR · DEL` draws in (SVG `pathLength`), headline words rise with blur-to-sharp, meta row fades up. Headline: *"Five days, one city, us."* with "us." italic marigold. Magnetic hover/shimmer on the scroll cue. Consider a 21st.dev "Texts" component (blur-reveal / mask reveal) for the headline.
-3. **AgraScene (signature #2, pinned)** — this is now a true **sunrise** scene, since the couple sleeps in Agra and enters the Taj at first light. Container 320vh, child `sticky top-0 h-screen`. Bind `useScroll({ target, offset: ["start start","end end"] })`:
+3. **AgraScene (signature #2, pinned)** — a true **sunrise** scene: the couple sleeps minutes from the gate and enters at first light. Container 320vh, child `sticky top-0 h-screen`. Bind `useScroll({ target, offset: ["start start","end end"] })`:
    - A sun orb rises from below the horizon across progress 0→0.6 (`useTransform` y + scale + opacity), turning the local sky from near-black to rose to peach — the page's single brightest moment.
    - A **line-drawn Taj Mahal SVG self-draws** (`pathLength` 0→1 across progress 0→0.55): plinth, main dome + finial, two chhatris, four minarets, arched iwan — elegant 2px ivory strokes emerging from darkness with the light.
-   - Five caption steps crossfade in sequence (progress buckets), each = big Instrument Serif line + mono sub-line. Copy: §6 Day 03.
+   - Five caption steps crossfade in sequence (progress buckets), each = big Instrument Serif line + mono sub-line. Copy: §6 Day 02.
 4. **Day timelines** — each stop: `whileInView` rise+fade, 50ms stagger; the dashed connector line *draws downward* (scaleY, origin-top) as the section enters; timestamps flip in like a departure board (per-character y-mask slide).
 5. **Section headers** — day chip slides from left; header text reveals with a clip-path wipe; a faint oversized day numeral ("02") parallaxes slower than content behind each section.
-6. **FoodMarquee** — infinite two-row marquee, opposite directions, pause on hover: "malai chaap · dahi bhalle · kachori · jalebi · bedai-jalebi · chole bhature · Evergreen sweets · tantanmen · cloud pudding · Moolchand parathas". Adapt a 21st.dev marquee/logo-strip.
+6. **FoodMarquee** — infinite two-row marquee, opposite directions, pause on hover: "malai chaap · dahi bhalle · kachori · jalebi · bedai-jalebi · Moolchand parathas · kada prasad · Evergreen sweets · tantanmen · cloud pudding". Adapt a 21st.dev marquee/logo-strip.
 7. **BookingChecklist** — cards rise in with stagger; hover lift + marigold border-glow; checkable state (localStorage) with a springy SVG tick draw.
-8. **ProgressRail** — top 2px marigold bar (scaleX = smoothed progress); left rail dot glides on `useSpring`; current-day label crossfades via `AnimatePresence` (per-section `useInView`, amount 0.35).
-9. **Footer** — big italic *"Delhi, but ours."* letters rise one-by-one on view; a tiny heart pulses once.
+8. **SuggestedPlaces** — masonry-ish card grid; cards tilt subtly toward cursor on desktop (`whileHover` rotate/translate), stagger in on view; each card has a mono "WHERE IT FITS" footer line.
+9. **TripKit** — four sub-blocks (Carry / Dos & Don'ts / Reminders / Prices) as an accordion or segmented tabs with `AnimatePresence` height transitions; list items cascade in; the prices render as a mono "receipt" table that types in row by row.
+10. **ProgressRail** — top 2px marigold bar (scaleX = smoothed progress); left rail dot glides on `useSpring`; current-day label crossfades via `AnimatePresence` (per-section `useInView`, amount 0.35).
+11. **Footer** — big italic *"Delhi, but ours."* letters rise one-by-one on view; a tiny heart pulses once.
 
 Restraint rule: the two signatures are the sky and the Agra sunrise. Everything else supports them; cut any effect that competes.
 
 ---
 
-## 6 · ITINERARY CONTENT (final — render verbatim, do not rewrite facts)
+## 6 · CONTENT (final — render verbatim, do not rewrite facts)
 
 **Hero meta:** Dates *19–23 July 2026* · Base *The Hosteller, Ashram (New Friends Colony)* · Weather *Monsoon — pack umbrellas* · Sub-line: *"Delhi in the monsoon — sunrise marble, a midnight city swap, chaat crawls and one very serious bowling match."*
 
-### DAY 01 · SUN 19 — "You land, we breathe"
-Intro: An easy first evening on purpose — travel days deserve soft landings. One pretty walk, one glasshouse dinner, early night.
-- **13:00 — Touchdown, IGI T1** `move` · Cab straight to The Hosteller (Ashram Chowk), ~1 hr. Check in, dump the suitcase.
-- **15:30 — Nap + freshen up** `rest`
-- **17:45 — Lodhi Garden, golden hour** `optional` · 10 min away. Monsoon-green lawns, 15th-century tombs, zero effort. *(Swaps if we'd rather: Champa Gali's fairy-lit café lane in Saket, or Hauz Khas Fort lakeside at sunset.)*
-- **19:45 — Dinner at MKT, The Chanakya** `food` · Chanakyapuri's glasshouse food hall — pick two cuisines, share everything.
-- **22:00 — Lights out** `rest` · Proper sleep — tomorrow starts at dawn.
-
-### DAY 02 · MON 20 — "Old Delhi, then the night train"
-Intro: The classic loop by day — and by night, we swap cities. Pack a small overnight bag; the big suitcase stays in Delhi.
-- **06:15 — Bangla Sahib at dawn** · The sarovar before the city wakes. Kada prasad, heads covered, quiet.
-- **08:00 — Connaught Place stroll** `food` · Inner circle while it's empty. Coffee only — save the appetite.
-- **10:15 — Chandni Chowk chaat crawl** `food` · Natraj Dahi Bhalle (opens 10:30) → Jung Bahadur Kachori → Old Famous Jalebi Wala. Graze like professionals.
-- **13:00 — Hostel, AC, nap** `rest` · Recharge through the hottest hours; pack the overnight bag.
+### DAY 01 · SUN 19 — "Land, dine, swap cities"
+Intro: A deliberately tiny first day: one five-minute dinner, then a train that puts us ten minutes from the Taj by midnight. Small overnight bag; the big suitcase stays in Delhi.
+- **13:00 — Touchdown, IGI T1** `move` · Cab straight to The Hosteller (Ashram Chowk), ~1 hr. Check in, drop the suitcase, pack the overnight bag.
+- **15:00 — Nap + freshen up** `rest` · Genuinely rest — tonight ends late and tomorrow starts at dawn. Nothing else planned today, on purpose.
 - **18:00 — Early dinner: Sardar Ji Malai Chaap Wale, Jangpura** `food` · The chaap place of Delhi, five minutes from our door. Malai chaap, rumali roti, no regrets.
-- **19:00 — Cab to New Delhi station** `move ~30 min`
-- **20:10 — Kerala Express to Agra** `move` · NDLS 20:10 → Agra Cantt 22:25. (Backup: UP Sampark Kranti 20:00.)
-- **22:50 — The Hosteller, Agra** `rest` · Auto from the station, ~20 min. Minutes from the Taj's east side. Asleep by midnight — alarm 04:45, and it's worth it.
+- **19:15 — Auto to Hazrat Nizamuddin** `move ~15 min`
+- **20:00 — UP Sampark Kranti (12448) to Agra** `move` · Starts from NZM itself — 3A, window side. Doze; this is bonus sleep. *(Departure shows as 20:00–20:10 depending on the chart; arrival ~22:15–23:00. Confirm on IRCTC.)*
+- **23:15 — The Hosteller, Agra** `rest` · Auto from Agra Cantt, ~20 min, Taj East Gate side. Straight to bed — alarm 04:45, and it's worth it.
 
-### DAY 03 · TUE 21 — AGRA AT SUNRISE (pinned scene captions, in order)
-1. "Tuesday, 4:45 AM" — *The Hosteller Agra · ten minutes from the East Gate*
+### DAY 02 · MON 20 — AGRA AT SUNRISE (pinned scene captions, in order)
+1. "Monday, 4:45 AM" — *The Hosteller Agra · ten minutes from the East Gate*
 2. "Gates open at first light" — *05:05 entry · sunrise 05:35 · e-tickets booked*
 3. "**The Taj, before the world wakes**" (italic) — *cool marble, monsoon light, almost no one else*
 4. "Bedai–jalebi, then the Fort" — *Deviram breakfast · Agra Fort 10:45–12:45 · long AC lunch after*
-5. "Gatimaan home, 160 km/h" — *Agra Cantt 17:35 → Nizamuddin 19:30 · Moolchand parathas for dinner*
+5. "Gatimaan home, then nothing at all" — *Agra Cantt 17:35 → Nizamuddin 19:30 · dinner at our hostel, feet up*
 
-(Timeline detail for the data file: 04:45 wake `rest` · 05:05 Taj East Gate at opening · 05:15–08:15 Taj Mahal in sunrise light · 08:45 Deviram bedai-jalebi `food` · 09:30 back to the hostel — shower, check out, leave bags `rest` · 10:45 Agra Fort · 12:45 long AC lunch + café hours (Dasaprakash / Pinch of Spice) `food` — the anti-exhaustion buffer, no extra monuments · 16:45 Agra Cantt, collect bags en route `move` · 17:35 Gatimaan 12049 `move` · 19:30 Nizamuddin, 10 min to the hostel · 20:00 Moolchand parathas `food` · crash.)
+(Timeline detail for the data file: 04:45 wake `rest` · 05:05 Taj East Gate at opening · 05:15–08:15 Taj Mahal in sunrise light · 08:45 Deviram bedai-jalebi `food` · 09:30 back to the hostel — shower, check out, leave bags `rest` · 10:45 Agra Fort · 12:45 long AC lunch + café hours (Dasaprakash / Pinch of Spice) `food` — the anti-exhaustion buffer, no extra monuments · 16:45 Agra Cantt, collect bags `move` · 17:35 Gatimaan 12049 `move` · 19:30 Nizamuddin, 10 min home · 20:00 dinner at The Hosteller's café — zero plans, phones on charge, us on the terrace `rest` · early night.)
 
-### DAY 04 · WED 22 — "Ten thousand years to a bowl of ramen"
-Intro: The everything day — a boat ride through history, a bowling showdown, **sweets from Evergreen fresh for tomorrow's flight**, and a sunset that ends in ramen.
-- **09:00 — Bhogal ke chole bhature** `food` · Walking distance. The exact breakfast this neighbourhood is famous for.
-- **10:15 — Cab to Akshardham** `move ~15 min`
-- **10:30 — Akshardham, the exhibitions** · Hall of Values, the giant-screen film, the boat ride through 10,000 years of India. **Phones go in the cloakroom, carry cash.**
-- **13:30 — Blue Line to Dwarka** `move ~75 min` · Akshardham station → Dwarka, one line, seated, AC — the built-in rest.
-- **14:50 — Cafe D Milano** `food` · Right by Vegas Mall. Coffee + a proper bite.
-- **15:35 — Bowling at Timezone, Vegas Mall** · Four lanes, loser buys dessert.
-- **16:40 — Evergreen, Sector 10 — the sweets haul** `food` · Boxes for home, chai for now. **Ask the hostel to refrigerate the milk sweets overnight.**
-- **17:25 — Cab to Qutub Minar** `move ~50 min` · Southbound arc via Vasant Kunj — naps permitted.
-- **18:20 — Qutub Minar at golden hour** · Sandstone goes amber, sunset ~19:15. The photos happen here.
-- **19:45 — Zuru Zuru, Shahpur Jat** `food` · Ten minutes from Qutub. Tantanmen, togarashi fries, cloud pudding to finish. Table's reserved. (Open Wednesdays.)
-- **22:15 — Home** `rest` · Sweets into the fridge.
+### DAY 03 · TUE 21 — "Parathas, ten thousand years, a strike or two"
+Intro: The easy day, by design. A famous breakfast, one grand temple, and the bowling showdown — all within a short hop of home.
+- **09:30 — Moolchand parathas** `food` · Five minutes away, Delhi's most famous roadside breakfast. Get the aloo-pyaaz and the mixed.
+- **10:30 — Hostel, AC, nothing** `rest` · Digest, laze, zero guilt.
+- **14:15 — Cab to Akshardham** `move ~15 min`
+- **14:30 — Akshardham, the exhibitions** · Hall of Values, the giant-screen film, the boat ride through 10,000 years of India. **Phones go in the cloakroom, carry cash.**
+- **18:30 — Bowling at Yes Minister, Ansal Plaza** · Six proper lanes, sports-bar energy, ~25 min from Akshardham. Loser buys dessert; tiebreak at the pool table.
+- **20:15 — Dinner at MKT, The Chanakya** `food` · Twenty minutes from the lanes — Chanakyapuri's glasshouse food hall. Pick two cuisines, share everything.
+- **22:00 — Home** `rest`
 
-Pressure-valve callout: *If we're fading by afternoon: bowling drops to 5 frames, or Qutub becomes a drive-past. The exhibitions, the sweets and the ramen stay.*
+### DAY 04 · WED 22 — "Dawn prayers to midnight ramen"
+Intro: The classic loop — old Delhi in the morning, a long nap through the heat, then **sweets from Evergreen fresh for tomorrow's flight**, sandstone at sunset, and ramen to finish.
+- **06:15 — Bangla Sahib at dawn** · The sarovar before the city wakes. Kada prasad, heads covered, quiet.
+- **08:00 — Connaught Place stroll** `food` · Inner circle while it's empty. Coffee only — save the appetite.
+- **10:15 — Chandni Chowk chaat crawl** `food` · Natraj Dahi Bhalle (opens 10:30) → Jung Bahadur Kachori → Old Famous Jalebi Wala. Graze like professionals.
+- **12:45 — Hostel, AC, long nap** `rest` · Three-plus hours. Non-negotiable — it's what makes tonight fun instead of tiring.
+- **16:30 — Cab south** `move ~30 min`
+- **17:00 — Evergreen Sweet House, Green Park — the sweets haul** `food` · The original branch, right on the way to Qutub. Boxes for home, chai for now. **Ask the hostel to refrigerate the milk sweets overnight.**
+- **17:50 — Qutub Minar, 10 min down the road** `move`
+- **18:00 — Qutub Minar at golden hour** · Sandstone goes amber, sunset ~19:15. The photos happen here.
+- **19:45 — Zuru Zuru, Shahpur Jat** `food` · Ten minutes from Qutub. Tantanmen, togarashi fries, cloud pudding to finish. Table's reserved. (Open Wednesdays; they're reportedly shut Tuesdays — dodged.)
+- **22:00 — Home** `rest` · Sweets into the fridge.
 
 ### DAY 05 · THU 23 — "Sweets in hand, home"
 - **06:45 — Leave the hostel** `move` · Evergreen boxes out of the fridge, into the cab.
@@ -164,11 +165,63 @@ Pressure-valve callout: *If we're fading by afternoon: bowling drops to 5 frames
 - **10:00 — Wheels up** · Until next time. ♥
 
 ### BOOKING CHECKLIST (5 cards, checkable)
-1. **Train out · Kerala Express 12626, Mon 20 July** — New Delhi 20:10 → Agra Cantt 22:25, 3A/CC. (Backup: UP Sampark Kranti 12448, NDLS 20:00 → 22:10.) Book on IRCTC today.
-2. **Stay · The Hosteller Agra, night of 20 July** — private room, Taj East Gate side. One night.
-3. **Train back · Gatimaan Express 12049, Tue 21 July** — Agra Cantt 17:35 → Nizamuddin 19:30, CC class. Sells out — book today. (Off Fridays only.)
-4. **Taj · Taj Mahal e-tickets** — Online for 21 July, East Gate, first-light entry. (Closed Fridays; Tuesday is open.)
+1. **Train out · UP Sampark Kranti 12448, Sun 19 July** — H. Nizamuddin ~20:00 → Agra Cantt ~22:15–23:00, 3A. Starts from NZM. Book on IRCTC today.
+2. **Stay · The Hosteller Agra, night of 19 July** — private room, Taj East Gate side. One night.
+3. **Train back · Gatimaan Express 12049, Mon 20 July** — Agra Cantt 17:35 → Nizamuddin 19:30, CC class. Sells out — book today. (Off Fridays only.)
+4. **Taj · Taj Mahal e-tickets** — Online for Mon 20 July, East Gate, first-light entry. (Closed Fridays; Monday is open.)
 5. **Ramen · Zuru Zuru, Wed 22, 7:45 PM** — Small room in Shahpur Jat; call ahead or expect a wait.
+
+### SUGGESTED PLACES (swap-in ideas — pick any, we'll slot it)
+Each card: name, one-liner, and a mono "WHERE IT FITS" line.
+1. **Humayun's Tomb** — the Taj's great-grandfather in red sandstone, 10 min from the hostel. · FITS: any free golden hour.
+2. **Lodhi Garden** — monsoon-green lawns around 15th-century tombs, free entry. · FITS: an easy morning or evening walk.
+3. **Champa Gali, Saket** — fairy-lit courtyard lane of cafés and studios. · FITS: before Qutub on Wed (they're 15 min apart).
+4. **Hauz Khas Fort + lake** — ruins, deer park and a lakeside sunset. · FITS: swap for CP stroll or a spare evening.
+5. **Agrasen ki Baoli** — the stepwell film sets love, 5 min from CP. · FITS: slot into Wed morning after coffee.
+6. **Lotus Temple** — the marble lotus, 15 min from the hostel (closed Mondays). · FITS: Tue morning before Akshardham.
+7. **Dilli Haat, INA** — state-wise crafts + regional food stalls; entry ~₹30. · FITS: souvenir run, any afternoon.
+8. **Khan Market** — bookshops, Big Chill Cakery, people-watching. · FITS: lazy brunch or dessert stop.
+9. **Bhogal ke chole bhature** — the neighbourhood's famous breakfast, walking distance. · FITS: swap for any morning.
+
+### TRIP KIT
+
+**Things to carry**
+- Small overnight bag for the Agra night (big suitcase stays in Delhi)
+- Original photo IDs — needed for both trains and hotel check-in
+- Compact umbrellas or ponchos (it's peak monsoon)
+- Power bank + cables; zip pouch to rain-proof phones
+- ORS/electrolyte sachets, sunscreen, caps
+- Comfortable grippy footwear — wet marble is slippery
+- ₹3–4k cash for autos, street food and cloakrooms
+- Metro card or DMRC app; IRCTC tickets downloaded offline
+- A scarf each for Bangla Sahib (head cover; they also lend them)
+
+**Dos & don'ts**
+- DO sleep on the Sunday train — Monday starts at 4:45 AM
+- DO enter the Taj from the East Gate at opening; keep QR tickets ready
+- DON'T carry food, tripods, drones or big bags into the Taj (small bag + water is fine; shoe covers provided)
+- DON'T carry phones/cameras into Akshardham — everything electronic goes in the cloakroom; dress modestly
+- DO cover heads and drop shoes at Bangla Sahib
+- DO take the metro in and out of Chandni Chowk; wallets in front pockets; bargain everywhere
+- DO drink only packaged/filtered water; go easy on day-1 street food
+- DON'T stack anything after the Gatimaan on Monday — that evening is for doing nothing
+
+**Reminders & warnings**
+- Book NOW: 12448 (3A), Gatimaan (CC), Hosteller Agra room, Taj e-tickets, Zuru Zuru table — all five sell out or fill up in July
+- Taj Mahal is closed on Fridays (doesn't affect us); Akshardham is closed Mondays (we go Tuesday)
+- Kanwar Yatra season overlaps late July — expect occasional processions and traffic diversions in parts of Delhi; pad every cab leg by 20–30%
+- Monsoon rule: if the sky opens, swap outdoor slots with indoor ones rather than pushing through
+- Sunrise ~05:35, sunset ~19:15 through the trip
+- Carry the ID used on the train booking
+
+**Approx prices (per person, Indians — verify current rates when booking)**
+- 12448 NZM→Agra, 3A: ~₹750–900
+- Gatimaan Agra→NZM, CC: ~₹800–950 (meal included)
+- The Hosteller Agra, private room: ~₹1,500–2,500/night
+- Taj Mahal: ₹50 entry + optional ₹200 main-mausoleum add-on
+- Agra Fort: ~₹50 · Qutub Minar: ~₹40 · Akshardham exhibitions: ~₹230
+- Bowling: ~₹300–500 per game · Metro rides: ₹30–60
+- Airport ↔ hostel cab: ~₹700–900 · city cab legs: ~₹200–500
 
 Footer: **"Delhi, but ours."** · *19–23 July 2026 · planned with love (and a spreadsheet brain)*
 
@@ -182,8 +235,9 @@ app/
   page.tsx          # assembles sections
   globals.css
 components/
-  sections/  Hero.tsx Day01.tsx Day02.tsx AgraScene.tsx Day04.tsx Day05.tsx
-             BookingChecklist.tsx FoodMarquee.tsx Footer.tsx
+  sections/  Hero.tsx Day01.tsx AgraScene.tsx Day03.tsx Day04.tsx Day05.tsx
+             BookingChecklist.tsx SuggestedPlaces.tsx TripKit.tsx
+             FoodMarquee.tsx Footer.tsx
   ui/        SkyBackdrop.tsx ProgressRail.tsx DayTimeline.tsx Pill.tsx
              TajSvg.tsx SectionHeader.tsx
 lib/
@@ -199,7 +253,7 @@ Browse these categories, pick one strong component each, re-skin to §4:
 - **Heroes / Texts** → blur-or-mask text reveal for the hero headline
 - **Backgrounds / Shaders** → subtle particle/aurora layer for the sky (low opacity; must not fight the orb)
 - **Scroll Areas / Features** → sticky-scroll storytelling patterns to reference for AgraScene
-- **Cards** → booking checklist hover treatment
+- **Cards** → suggested-places grid + booking checklist hover treatments
 - **Footers** → minimal centered footer base
 
 Install pattern: `npx shadcn@latest add "<component registry URL from 21st.dev>"`.
@@ -233,5 +287,5 @@ Install pattern: `npx shadcn@latest add "<component registry URL from 21st.dev>"
 2. `lib/itinerary.ts` from §6 → `DayTimeline` + `Pill` → all sections render statically
 3. `SkyBackdrop` + `ProgressRail` (query Context7 `/websites/motion_dev` for `useScroll` / `useMotionValueEvent`)
 4. `AgraScene` (draw `TajSvg` first, then bind scroll)
-5. Hero + marquee + checklist + footer polish; pull 21st.dev pieces where listed
+5. Hero + checklist + SuggestedPlaces + TripKit + marquee + footer polish; pull 21st.dev pieces where listed
 6. Reduced-motion + mobile pass → Lighthouse → deploy to Vercel

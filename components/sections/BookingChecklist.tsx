@@ -13,6 +13,7 @@ export default function BookingChecklist() {
     const saved = localStorage.getItem("delhi-trip-bookings")
     if (saved) {
       try {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setCheckedItems(JSON.parse(saved))
       } catch (e) {
         console.error(e)
