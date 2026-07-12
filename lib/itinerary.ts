@@ -292,6 +292,13 @@ export const itineraryData: DayData[] = [
         ]
       },
       {
+        time: "07:15",
+        title: "Bhogal ke chole bhature",
+        category: "food",
+        description: "Walking distance from the hostel — the neighbourhood's famous breakfast, before heading out to CP.",
+        mapLink: "https://maps.google.com/?q=Bhogal+Chole+Bhature+Delhi"
+      },
+      {
         time: "08:00",
         title: "Connaught Place stroll",
         category: "food",
@@ -362,10 +369,10 @@ export const itineraryData: DayData[] = [
       },
       {
         time: "19:45",
-        title: "Zuru Zuru, Shahpur Jat",
+        title: "Sardar Ji Malai Chaap Wale, Jangpura",
         category: "food",
-        description: "Ten minutes from Qutub. Tantanmen, togarashi fries, cloud pudding to finish. Table's reserved. (Open Wednesdays; they're reportedly shut Tuesdays — dodged.)",
-        mapLink: "https://maps.google.com/?q=Zuru+Zuru+Ramen+Shahpur+Jat+Delhi"
+        description: "The chaap place of Delhi — five minutes from our door. Malai chaap, rumali roti, no regrets.",
+        mapLink: "https://maps.google.com/?q=Sardar+Ji+Malai+Chaap+Wale+Jangpura+Delhi"
       },
       {
         time: "22:00",
@@ -425,11 +432,6 @@ export const bookingChecklist = [
     id: "taj-tickets",
     title: "Taj · Taj Mahal e-tickets",
     description: "Online for Mon 20 July, East Gate, first-light entry. (Closed Fridays; Monday is open.)"
-  },
-  {
-    id: "ramen-booking",
-    title: "Ramen · Zuru Zuru, Wed 22, 7:45 PM",
-    description: "Small room in Shahpur Jat; call ahead or expect a wait."
   }
 ];
 
@@ -442,8 +444,8 @@ export const foodItems = [
   "Moolchand parathas",
   "kada prasad",
   "Evergreen sweets",
-  "tantanmen",
-  "cloud pudding"
+  "chole bhature",
+  "rumali roti"
 ];
 
 export const agraSunriseCaptions = [
@@ -515,11 +517,6 @@ export const suggestedPlaces: SuggestedPlace[] = [
     name: "Khan Market",
     description: "Bookshops, Big Chill Cakery, people-watching.",
     fits: "lazy brunch or dessert stop"
-  },
-  {
-    name: "Bhogal ke chole bhature",
-    description: "The neighbourhood's famous breakfast, walking distance.",
-    fits: "swap for any morning"
   }
 ];
 
@@ -546,7 +543,7 @@ export const tripKit = {
     "DON'T stack anything after the Gatimaan on Monday — that evening is for doing nothing"
   ],
   reminders: [
-    "Book NOW: Hosteller Agra room, Taj e-tickets, Zuru Zuru table — train tickets are already secured!",
+    "Book NOW: Hosteller Agra room, Taj e-tickets — train tickets are already secured!",
     "Taj Mahal is closed on Fridays (doesn't affect us); Akshardham is closed Mondays (we go Tuesday)",
     "Kanwar Yatra season overlaps late July — expect occasional processions and traffic diversions in parts of Delhi; pad every cab leg by 20–30%",
     "Monsoon rule: if the sky opens, swap outdoor slots with indoor ones rather than pushing through",
